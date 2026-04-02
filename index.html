@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oficina Rápida - Orçamento Online</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <span class="loader-text">OFICINA <strong>RÁPIDA</strong></span>
+            <div class="loader-bar-container">
+                <div class="loader-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <header class="reveal">
+        <nav class="container">
+            <div class="logo">
+                <span class="icon">🛠</span> OFICINA <strong>RÁPIDA</strong>
+            </div>
+            <ul>
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#sobre" class="nav-link">Sobre</a></li>
+                <li><a href="#servicos" class="nav-link">Serviços</a></li>
+                <li><a href="#contato" class="nav-link">Contato</a></li>
+            </ul>
+            <button class="btn-top">Agende agora</button>
+        </nav>
+    </header>
+
+    <main id="home" class="hero">
+        <div class="container hero-content">
+            <div class="text-side">
+                <h1 class="reveal delay-1">Peça seu <br><span>orçamento</span> <br>agora mesmo</h1>
+                <p class="reveal delay-2">Preencha e receba seu orçamento rapidamente e com garantia profissional.</p>
+
+                <div class="form-card reveal delay-3">
+                    <p class="form-title">Dados do seu veículo</p>
+                    <form>
+                        <div class="input-group">
+                            <select id="marca" required>
+                                <option value="" disabled selected>Marca do Veículo</option>
+                                <option value="chevrolet">Chevrolet</option>
+                                <option value="fiat">Fiat</option>
+                                <option value="ford">Ford</option>
+                                <option value="honda">Honda</option>
+                                <option value="toyota">Toyota</option>
+                                <option value="volkswagen">Volkswagen</option>
+                            </select>
+                        </div>
+                        <div class="input-row">
+                            <select id="modelo" required>
+                                <option value="" disabled selected>Modelo</option>
+                                <option value="sedan">Sedan</option>
+                                <option value="hatch">Hatch</option>
+                                <option value="suv">SUV</option>
+                            </select>
+                            <select id="ano" required>
+                                <option value="" disabled selected>Ano</option>
+                                <option value="2026">2026</option>
+                                <option value="2025">2025</option>
+                                <option value="2024">2024</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <select id="servico" required>
+                                <option value="" disabled selected>Selecione o Serviço</option>
+                                <option value="revisao">Revisão Geral</option>
+                                <option value="oleo">Troca de Óleo</option>
+                                <option value="freios">Freios</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-main">SOLICITAR ORÇAMENTO ></button>
+                    </form>
+                </div>
+            </div>
+
+            <img src="imagens/mec.png" class="hero-car" alt="Mecânico">
+        </div>
+    </main>
+
+    <section id="sobre" class="sobre-section">
+        <div class="container sobre-content">
+
+            <div class="sobre-img reveal-ferrari">
+                <img src="imagens/ferrari.png" alt="Ferrari" class="car-image">
+            </div>
+
+            <div class="sobre-text reveal-text-right">
+                <h2>Nossa <span>História</span></h2>
+                <p>Com mais de 15 anos de estrada, a Oficina Rápida nasceu da paixão por motores e do compromisso com a
+                    transparência. Nosso objetivo é oferecer tecnologia de ponta e um atendimento que você pode confiar.
+                </p>
+                <div class="stats">
+                    <div class="stat-item"><strong>15k+</strong>
+                        <p>Clientes Satisfeitos</p>
+                    </div>
+                    <div class="stat-item"><strong>20+</strong>
+                        <p>Especialistas</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="servicos" class="servicos-section">
+        <div class="container">
+            <div class="servicos-header reveal-services-title">
+                <h2>Nossos <span>Serviços</span></h2>
+                <p>Atendimento rápido, diagnóstico preciso e soluções para deixar seu carro em perfeito estado.</p>
+            </div>
+
+            <div class="servicos-grid">
+                <div class="service-card reveal-service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Revisão Completa</h3>
+                    <p>Checagem geral do veículo com foco em desempenho, segurança e prevenção.</p>
+                </div>
+
+                <div class="service-card reveal-service-card">
+                    <div class="service-icon">🛢️</div>
+                    <h3>Troca de Óleo</h3>
+                    <p>Substituição de óleo e filtros para manter o motor limpo e protegido.</p>
+                </div>
+
+                <div class="service-card reveal-service-card">
+                    <div class="service-icon">🛑</div>
+                    <h3>Sistema de Freios</h3>
+                    <p>Inspeção e manutenção completa para garantir máxima segurança na frenagem.</p>
+                </div>
+
+                <div class="service-card reveal-service-card">
+                    <div class="service-icon">⚙️</div>
+                    <h3>Suspensão</h3>
+                    <p>Correção de ruídos, estabilidade e conforto para uma direção mais segura.</p>
+                </div>
+
+                <div class="service-card reveal-service-card">
+                    <div class="service-icon">🔋</div>
+                    <h3>Bateria e Elétrica</h3>
+                    <p>Diagnóstico elétrico, troca de bateria e solução de falhas no sistema.</p>
+                </div>
+
+                <div class="service-card reveal-service-card">
+                    <div class="service-icon">🚗</div>
+                    <h3>Alinhamento</h3>
+                    <p>Mais controle, economia de pneus e melhor desempenho na direção.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="contato-section">
+    <div class="container contato-content">
+        <div class="contato-info reveal-contact-left">
+            <span class="contato-tag">FALE CONOSCO</span>
+            <h2>Seu carro merece <span>o melhor cuidado</span></h2>
+            <p>
+                Entre em contato com a nossa equipe e solicite seu orçamento.
+                Atendimento rápido, transparente e com foco total em qualidade.
+            </p>
+
+            <div class="contato-list">
+                <div class="contato-item">
+                    <div class="contato-icon">📍</div>
+                    <div>
+                        <h4>Endereço</h4>
+                        <p>Av. Principal, 1500 - Centro, Rio de Janeiro</p>
+                    </div>
+                </div>
+
+                <div class="contato-item">
+                    <div class="contato-icon">📞</div>
+                    <div>
+                        <h4>Telefone</h4>
+                        <p>(21) 99999-9999</p>
+                    </div>
+                </div>
+
+                <div class="contato-item">
+                    <div class="contato-icon">✉️</div>
+                    <div>
+                        <h4>E-mail</h4>
+                        <p>contato@oficinarapida.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contato-form-wrapper reveal-contact-right">
+            <form class="contato-form">
+                <h3>Solicite seu contato</h3>
+
+                <div class="contato-grid">
+                    <input type="text" placeholder="Seu nome" required>
+                    <input type="tel" placeholder="Seu telefone" required>
+                </div>
+
+                <input type="email" placeholder="Seu e-mail" required>
+                <input type="text" placeholder="Modelo do veículo">
+                <textarea placeholder="Descreva o que seu carro precisa..." rows="6" required></textarea>
+
+                <button type="submit" class="btn-contact">ENVIAR MENSAGEM</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

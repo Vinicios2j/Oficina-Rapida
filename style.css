@@ -1,0 +1,1283 @@
+/* Reset e Variáveis */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary: #f1c40f;
+    --dark: #0a0a0a;
+    --glass: rgba(255, 255, 255, 0.07);
+    --transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+    background-color: var(--dark);
+    color: #fff;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+/* Loader Absurdo */
+.loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: transform 1s cubic-bezier(0.85, 0, 0.15, 1);
+}
+
+.loader-hidden { transform: translateY(-100%); }
+
+.loader-text {
+    font-size: 1.5rem;
+    color: #fff;
+    letter-spacing: 5px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.loader-bar-container {
+    width: 200px;
+    height: 2px;
+    background: rgba(255,255,255,0.1);
+    margin: 0 auto;
+}
+
+.loader-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--primary);
+    transition: width 1s ease;
+}
+
+/* Header */
+header {
+    padding: 30px 0;
+    position: absolute;
+    width: 100%;
+    z-index: 10;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo { font-size: 1.3rem; }
+.logo strong { color: var(--primary); }
+
+nav ul { display: flex; list-style: none; gap: 40px; }
+nav ul a { color: #888; text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+nav ul a:hover { color: #fff; }
+
+.btn-top {
+    background: var(--primary);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    background: radial-gradient(circle at 80% 50%, #1a1a1a 0%, var(--dark) 80%);
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    position: relative; /* Necessário para ancorar o .image-side */
+    height: 100%;
+}
+
+.text-side { flex: 1.2; z-index: 5; }
+
+h1 {
+    font-size: 4.5rem;
+    line-height: 1;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+h1 span { color: var(--primary); }
+
+p { color: #aaa; margin-bottom: 30px; font-size: 1.1rem; max-width: 450px; }
+
+/* Form Card (Glassmorphism) */
+.form-card {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 35px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    max-width: 480px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+}
+
+.form-title { font-size: 0.9rem !important; margin-bottom: 20px !important; color: #fff !important; }
+
+.input-group, .input-row { margin-bottom: 15px; }
+.input-row { display: flex; gap: 15px; }
+
+select {
+    width: 100%;
+    padding: 15px;
+    background: #fff;
+    border: none;
+    border-radius: 10px;
+    font-weight: 500;
+    appearance: none;
+    cursor: pointer;
+}
+
+.btn-main {
+    width: 100%;
+    padding: 18px;
+    background: var(--primary);
+    border: none;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.4s ease;
+    margin-top: 10px;
+}
+
+.btn-main:hover {
+    transform: scale(1.02);
+    box-shadow: 0 15px 30px rgba(241, 196, 15, 0.4);
+}
+
+/* Image Side */
+.image-side {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 50%; /* Limita a área da imagem à metade direita */
+    height: 100%;
+    pointer-events: none; /* Garante que a imagem não bloqueie cliques no form */
+    z-index: 1;
+}
+
+.image-side img {
+    height: 95vh;
+    width: auto; /* Mantém a proporção */
+    max-width: 100%; /* Impede que ela saia para a direita */
+    object-fit: contain;
+    filter: drop-shadow(0 0 100px rgba(0,0,0,0.8));
+    will-change: clip-path;
+}
+
+/* Logica de Animação */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: var(--transition);
+}
+
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+.img-reveal {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1.5s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.img-reveal.active { clip-path: inset(0 0 0 0); }
+
+.delay-1 { transition-delay: 0.2s; }
+.delay-2 { transition-delay: 0.4s; }
+.delay-3 { transition-delay: 0.6s; }
+
+/* Responsividade */
+@media (max-width: 1024px) {
+    h1 { font-size: 3rem; }
+    .image-side img { height: 70vh; }
+}
+
+@media (max-width: 768px) {
+    .hero-content { flex-direction: column; text-align: center; }
+    .image-side { display: none; }
+    .text-side { padding-top: 120px; }
+    p { margin: 20px auto; }
+}
+
+/* Header Sticky */
+header {
+    position: fixed; /* Agora ele sempre fica no topo */
+    transition: background 0.4s, padding 0.4s;
+}
+
+header.scrolled {
+    background: rgba(10, 10, 10, 0.95);
+    padding: 15px 0;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Link Ativo (Amarelo) */
+nav ul a.active {
+    color: var(--primary) !important;
+    font-weight: 600;
+}
+
+/* Seção Sobre */
+.sobre-section {
+    padding: 100px 0;
+    background: #0f0f0f;
+    height: 700px;
+}
+
+.sobre-content {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.sobre-text h2 { font-size: 3rem; margin-bottom: 20px; }
+.sobre-text h2 span { color: var(--primary); }
+.sobre-text p { color: #888; line-height: 1.8; margin-bottom: 30px; }
+
+.stats { display: flex; gap: 40px; }
+.stat-item strong { display: block; font-size: 2rem; color: var(--primary); }
+.stat-item p { font-size: 0.8rem; color: #fff; margin: 0; }
+
+.sobre-img {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 400px;
+    background: linear-gradient(45deg, #1a1a1a, #222);
+    border-radius: 20px;
+    border: 1px solid var(--glass);
+}
+
+/* Efeito de sumir a Main ao scrollar */
+main.hero {
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+main.fade-out {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.95);
+    pointer-events: none; /* Evita clicar no que sumiu */
+}
+
+/* Configuração da Ferrari e do Texto no Sobre */
+.sobre-section {
+    overflow: hidden; /* Importante para o carro não criar barra de rolagem */
+    position: relative;
+}
+
+/* Texto vindo da Esquerda */
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-100px);
+    transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Carro vindo da Direita */
+.reveal-car {
+    opacity: 0;
+    transform: translateX(200px) rotate(10deg); /* Começa meio torto pra dar dinâmica */
+    transition: all 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.car-image {
+    width: 500px; /* Ajuste o tamanho da sua Ferrari aqui */
+    filter: drop-shadow(-20px 20px 30px rgba(0,0,0,0.5));
+}
+
+/* Classes que o JS vai ativar */
+.reveal-left.active, .reveal-car.active {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg);
+}
+
+/* --- Ajustes de Caminho e Seção --- */
+.sobre-section {
+    padding: 150px 0;
+    background: #0f0f0f;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* --- A Ferrari "Correndo" --- */
+.reveal-ferrari {
+    flex: 1;
+    opacity: 0;
+    transform: translateX(-250%);
+    transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.5s;
+}
+
+
+.reveal-ferrari.active {
+    opacity: 1;
+    transform: translateX(-10%);
+}
+
+.car-image {
+    width: 600px;
+    filter: drop-shadow(-50px 30px 40px rgba(0,0,0,0.6));
+    transform: rotate(-5deg); /* Inclinação de velocidade */
+}
+
+/* --- O Texto entrando depois --- */
+.reveal-text-right {
+    opacity: 0;
+    transform: translateX(100px);
+    transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
+    transition-delay: 0.8s; /* O carro corre, e 0.8s depois o texto aparece */
+    flex: 1;
+}
+
+.reveal-text-right.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Hero sumindo no scroll */
+main.hero {
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+main.fade-out {
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+:root {
+    --primary: #f1c40f;
+    --dark: #0a0a0a;
+    --glass: rgba(255, 255, 255, 0.07);
+}
+
+body { background-color: var(--dark); color: #fff; overflow-x: hidden; scroll-behavior: smooth; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 30px; }
+
+/* Loader */
+.loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--dark); display: flex; justify-content: center; align-items: center; z-index: 1000; transition: transform 1s cubic-bezier(0.85, 0, 0.15, 1); }
+.loader-hidden { transform: translateY(-100%); }
+.loader-bar-container { width: 200px; height: 2px; background: rgba(255,255,255,0.1); margin-top: 15px; }
+.loader-bar { width: 0%; height: 100%; background: var(--primary); transition: width 1s ease; }
+
+/* Header Sticky */
+header { padding: 30px 0; position: fixed; width: 100%; z-index: 100; transition: all 0.4s; }
+header.scrolled { background: rgba(10, 10, 10, 0.9); padding: 15px 0; backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+nav { display: flex; justify-content: space-between; align-items: center; }
+nav ul { display: flex; list-style: none; gap: 40px; }
+nav ul a { color: #888; text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+nav ul a.active { color: var(--primary) !important; font-weight: 600; }
+
+.btn-top { background: var(--primary); border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+
+/* Hero Section */
+.hero { height: 100vh; display: flex; align-items: center; transition: opacity 0.6s, transform 0.6s; }
+.hero.fade-out { opacity: 0; transform: scale(0.9); pointer-events: none; }
+.hero-content { display: flex; align-items: center; width: 100%; position: relative; }
+.text-side { flex: 1.2; z-index: 5; }
+
+h1 { font-size: 4.5rem; line-height: 1; font-weight: 800; margin-bottom: 20px; }
+h1 span { color: var(--primary); }
+
+.form-card { background: var(--glass); backdrop-filter: blur(15px); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); max-width: 450px; }
+select, .btn-main { width: 100%; padding: 15px; border-radius: 10px; border: none; margin-bottom: 10px; }
+.btn-main { background: var(--primary); font-weight: 800; cursor: pointer; }
+
+.image-side { flex: 1; display: flex; justify-content: flex-end; }
+.image-side img { height: 90vh; object-fit: contain; }
+
+/* Sobre & Ferrari Animation */
+.sobre-section { padding: 150px 0; background: #0f0f0f; overflow: hidden; min-height: 100vh; display: flex; align-items: center; }
+.sobre-content { display: flex; align-items: center; gap: 50px; width: 100%; }
+
+.reveal-ferrari { flex: 1; opacity: 0; transform: translateX(250%); transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.5s; }
+.reveal-ferrari.active { opacity: 1; transform: translateX(-10%); }
+
+.car-image { width: 650px; filter: drop-shadow(-30px 50px 30px rgba(0,0,0,0.5)); transform: rotate(-3deg); }
+
+.reveal-text-right { flex: 1; opacity: 0; transform: translateX(100px); transition: all 1s ease; transition-delay: 0.7s; }
+.reveal-text-right.active { opacity: 1; transform: translateX(0); }
+
+.stats { display: flex; gap: 30px; margin-top: 20px; }
+.stats strong { color: var(--primary); font-size: 2rem; display: block; }
+
+/* Auxiliares de Revelação */
+.reveal { opacity: 0; transform: translateY(30px); transition: 0.8s; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+.delay-1 { transition-delay: 0.2s; }
+.delay-2 { transition-delay: 0.4s; }
+.delay-3 { transition-delay: 0.6s; }
+
+/* Ferrari entrando da direita */
+.reveal-ferrari {
+    flex: 1;
+    opacity: 0;
+    transform: translateX(-250%);
+    transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.6s ease;
+}
+
+
+.reveal-ferrari.active {
+    opacity: 1;
+    transform: translateX(-10%);
+    transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.6s ease;
+}
+
+/* Ferrari saindo para a esquerda quando subir */
+.reveal-ferrari.reverse {
+    opacity: 0;
+    transform: translateX(250%);
+    transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+}
+
+/* Texto normal entrando */
+.reveal-text-right {
+    flex: 1;
+    opacity: 0;
+    transform: translateX(100px);
+    transition: all 1s ease;
+    transition-delay: 0.7s;
+}
+
+.reveal-text-right.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Texto sumindo quando subir */
+.reveal-text-right.hide-text {
+    opacity: 0;
+    transform: translateX(80px);
+    transition-delay: 0s;
+}
+
+/* =========================
+   SEÇÃO SERVIÇOS
+========================= */
+.servicos-section {
+    min-height: 100vh;
+    padding: 140px 0;
+    background:
+        radial-gradient(circle at top left, rgba(241, 196, 15, 0.08), transparent 30%),
+        #0a0a0a;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.servicos-header {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.servicos-header h2 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.servicos-header h2 span {
+    color: var(--primary);
+}
+
+.servicos-header p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #999;
+    line-height: 1.7;
+}
+
+.servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(241, 196, 15, 0.5);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+}
+
+.service-icon {
+    font-size: 2rem;
+    margin-bottom: 18px;
+}
+
+.service-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+.service-card p {
+    color: #999;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    margin: 0;
+    max-width: 100%;
+}
+
+/* Título dos serviços entrando por cima */
+.reveal-services-title {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-services-title.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-services-title.reverse {
+    opacity: 0;
+    transform: translateY(-40px);
+    transition: all 1.2s ease;
+}
+
+/* Cards entrando de baixo */
+.reveal-service-card {
+    opacity: 0;
+    transform: translateY(80px) scale(0.96);
+    transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-service-card.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Cards saindo quando sobe */
+.reveal-service-card.reverse {
+    opacity: 0;
+    transform: translateY(60px) scale(0.95);
+    transition: all 1.1s ease;
+}
+
+/* Delay em cascata */
+.servicos-grid .service-card:nth-child(1) { transition-delay: 0.1s; }
+.servicos-grid .service-card:nth-child(2) { transition-delay: 0.2s; }
+.servicos-grid .service-card:nth-child(3) { transition-delay: 0.3s; }
+.servicos-grid .service-card:nth-child(4) { transition-delay: 0.4s; }
+.servicos-grid .service-card:nth-child(5) { transition-delay: 0.5s; }
+.servicos-grid .service-card:nth-child(6) { transition-delay: 0.6s; }
+
+@media (max-width: 1024px) {
+    .servicos-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .servicos-header h2 {
+        font-size: 2.2rem;
+    }
+
+    .servicos-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================
+   SEÇÃO CONTATO
+========================= */
+.contato-section {
+    min-height: 100vh;
+    padding: 140px 0;
+    background:
+        radial-gradient(circle at right top, rgba(241, 196, 15, 0.08), transparent 25%),
+        #0f0f0f;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.contato-content {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.contato-info,
+.contato-form-wrapper {
+    flex: 1;
+}
+
+.contato-tag {
+    display: inline-block;
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+    margin-bottom: 18px;
+}
+
+.contato-info h2 {
+    font-size: 3.2rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    max-width: 550px;
+}
+
+.contato-info h2 span {
+    color: var(--primary);
+}
+
+.contato-info > p {
+    color: #999;
+    line-height: 1.8;
+    max-width: 520px;
+    margin-bottom: 35px;
+}
+
+.contato-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contato-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 18px 20px;
+}
+
+.contato-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(241, 196, 15, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.contato-item h4 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+    color: #fff;
+}
+
+.contato-item p {
+    margin: 0;
+    color: #999;
+    font-size: 0.95rem;
+    max-width: 100%;
+}
+
+.contato-form {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 35px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+}
+
+.contato-form h3 {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    color: #fff;
+}
+
+.contato-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.contato-form input,
+.contato-form textarea {
+    width: 100%;
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 16px 18px;
+    color: #fff;
+    font-size: 0.95rem;
+    outline: none;
+    margin-bottom: 15px;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.contato-form input:focus,
+.contato-form textarea:focus {
+    border-color: rgba(241, 196, 15, 0.8);
+    transform: translateY(-2px);
+}
+
+.contato-form textarea {
+    resize: none;
+}
+
+.btn-contact {
+    width: 100%;
+    padding: 18px;
+    border: none;
+    border-radius: 14px;
+    background: var(--primary);
+    color: #000;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.btn-contact:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 35px rgba(241, 196, 15, 0.25);
+}
+
+/* animações contato */
+.reveal-contact-left {
+    opacity: 0;
+    transform: translateX(-80px);
+    transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-contact-left.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reveal-contact-left.exit {
+    opacity: 0;
+    transform: translateX(-60px);
+    transition: all 0.8s ease;
+}
+
+.reveal-contact-right {
+    opacity: 0;
+    transform: translateX(100px);
+    transition: all 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-contact-right.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reveal-contact-right.exit {
+    opacity: 0;
+    transform: translateX(80px);
+    transition: all 0.85s ease;
+}
+
+@media (max-width: 1024px) {
+    .contato-content {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .contato-info h2 {
+        font-size: 2.5rem;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .contato-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contato-section {
+        padding: 100px 0;
+    }
+
+    .contato-form {
+        padding: 25px;
+    }
+
+    .contato-info h2 {
+        font-size: 2rem;
+    }
+}
+
+/* =========================
+   AJUSTES GERAIS
+========================= */
+html, body {
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hero-car {
+    position: absolute;
+    bottom: 0;
+    right: -400px;
+    max-height: 88vh;
+    width: auto;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* =========================
+   DESKTOP MENOR / TABLET
+========================= */
+@media (max-width: 1200px) {
+
+    .hero-car {
+        display: none;
+    }
+    
+    .container {
+        padding: 0 24px;
+    }
+
+    h1 {
+        font-size: 3.8rem;
+    }
+
+    .sobre-content,
+    .contato-content {
+        gap: 35px;
+    }
+
+    .car-image {
+        width: 520px;
+    }
+
+    .hero-car {
+        max-height: 72vh;
+    }
+}
+
+/* =========================
+   TABLET
+========================= */
+@media (max-width: 992px) {
+    .container {
+        padding: 0 20px;
+    }
+
+    header {
+        padding: 18px 0;
+    }
+
+    nav {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    nav ul {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .btn-top {
+        padding: 10px 16px;
+        font-size: 0.9rem;
+    }
+
+    .hero {
+        min-height: 100vh;
+        height: auto;
+        padding: 120px 0 60px;
+    }
+
+    .hero-content {
+        align-items: center;
+    }
+
+    .text-side {
+        flex: 1;
+        max-width: 580px;
+    }
+
+    h1 {
+        font-size: 3.1rem;
+    }
+
+    p {
+        font-size: 1rem;
+    }
+
+    .form-card {
+        max-width: 100%;
+        padding: 28px;
+    }
+
+    .hero-car {
+        max-height: 58vh;
+        right: -40px;
+        opacity: 0.85;
+    }
+
+    .sobre-section,
+    .servicos-section,
+    .contato-section {
+        min-height: auto;
+        padding: 100px 0;
+    }
+
+    .sobre-content,
+    .contato-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .sobre-text,
+    .contato-info,
+    .contato-form-wrapper {
+        width: 100%;
+        max-width: 720px;
+    }
+
+    .sobre-text p,
+    .contato-info > p,
+    .servicos-header p {
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .stats {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .sobre-img {
+        height: auto;
+        padding: 30px 20px;
+    }
+
+    .car-image {
+        width: 100%;
+        max-width: 520px;
+        margin: 0 auto;
+    }
+
+    .servicos-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .contato-info h2,
+    .servicos-header h2,
+    .sobre-text h2 {
+        font-size: 2.5rem;
+    }
+}
+
+/* =========================
+   CELULAR GRANDE
+========================= */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    header {
+        padding: 14px 0;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .logo {
+        font-size: 1.1rem;
+        text-align: center;
+    }
+
+    nav ul {
+        width: 100%;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    nav ul a {
+        font-size: 0.85rem;
+    }
+
+    .btn-top {
+        width: 100%;
+        max-width: 260px;
+    }
+
+    .hero {
+        padding: 140px 0 70px;
+    }
+
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+        height: auto;
+    }
+
+    .text-side {
+        width: 100%;
+        max-width: 100%;
+        padding-top: 0;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        line-height: 1.05;
+    }
+
+    p {
+        font-size: 0.98rem;
+        margin: 18px auto 24px;
+        max-width: 100%;
+    }
+
+    .form-card {
+        padding: 22px;
+        border-radius: 18px;
+    }
+
+    .input-row,
+    .contato-grid {
+        grid-template-columns: 1fr;
+        display: grid;
+        gap: 12px;
+    }
+
+    .input-row {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    select,
+    .btn-main,
+    .contato-form input,
+    .contato-form textarea,
+    .btn-contact {
+        font-size: 0.95rem;
+        padding: 14px 16px;
+    }
+
+    .hero-car {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        max-height: none;
+        width: 100%;
+        max-width: 340px;
+        margin: 30px auto 0;
+        opacity: 1;
+    }
+
+    .sobre-section,
+    .servicos-section,
+    .contato-section {
+        padding: 80px 0;
+    }
+
+    .sobre-content {
+        gap: 28px;
+    }
+
+    .sobre-text h2,
+    .servicos-header h2,
+    .contato-info h2 {
+        font-size: 2rem;
+        line-height: 1.1;
+    }
+
+    .sobre-text p,
+    .servicos-header p,
+    .contato-info > p {
+        font-size: 0.95rem;
+    }
+
+    .sobre-img {
+        padding: 20px 14px;
+        border-radius: 16px;
+    }
+
+    .car-image {
+        max-width: 100%;
+        width: 100%;
+        transform: none;
+    }
+
+    .servicos-header {
+        margin-bottom: 40px;
+    }
+
+    .servicos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        padding: 24px;
+        border-radius: 18px;
+    }
+
+    .service-card h3 {
+        font-size: 1.15rem;
+    }
+
+    .contato-content {
+        gap: 30px;
+    }
+
+    .contato-list {
+        gap: 14px;
+    }
+
+    .contato-item {
+        padding: 16px;
+        border-radius: 16px;
+        text-align: left;
+    }
+
+    .contato-form {
+        padding: 22px;
+        border-radius: 18px;
+    }
+
+    .contato-form h3 {
+        font-size: 1.25rem;
+        margin-bottom: 18px;
+    }
+}
+
+/* =========================
+   CELULAR PEQUENO
+========================= */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 14px;
+    }
+
+    .loader-text {
+        font-size: 1.1rem;
+        letter-spacing: 3px;
+        text-align: center;
+    }
+
+    .loader-bar-container {
+        width: 160px;
+    }
+
+    nav ul {
+        gap: 10px;
+    }
+
+    nav ul a {
+        font-size: 0.8rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .form-card {
+        padding: 18px;
+    }
+
+    .form-title {
+        font-size: 0.8rem !important;
+    }
+
+    .btn-main,
+    .btn-contact {
+        font-size: 0.9rem;
+    }
+
+    .sobre-text h2,
+    .servicos-header h2,
+    .contato-info h2 {
+        font-size: 1.7rem;
+    }
+
+    .stats {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .stat-item strong {
+        font-size: 1.6rem;
+    }
+
+    .service-card {
+        padding: 20px;
+    }
+
+    .service-icon {
+        font-size: 1.7rem;
+    }
+
+    .contato-item {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .contato-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 1rem;
+    }
+
+    .contato-form {
+        padding: 18px;
+    }
+
+    .contato-form input,
+    .contato-form textarea {
+        padding: 13px 14px;
+        font-size: 0.9rem;
+    }
+}
